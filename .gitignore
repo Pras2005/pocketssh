@@ -1,0 +1,27 @@
+# Android/Gradle build output
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.hprof
+/build/
+**/build/
+
+# Local SDK and machine-specific config
+local.properties
+.gradle/
+.kotlin/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
