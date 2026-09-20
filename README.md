@@ -1,95 +1,64 @@
-# pocketssh
+# PocketSSH
 
-## Table of Contents
+A modern, secure, and intuitive SSH client for Android, built with Kotlin and Jetpack Compose.
 
-- [Deep Dive Description](#deep-dive-description)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation & Setup](#installation--setup)
-- [Usage / Running Locally](#usage--running-locally)
+## Overview
+PocketSSH allows developers and system administrators to manage and connect to remote servers directly from their Android devices. Designed with security and ease-of-use in mind, it leverages native Android hardware-backed security (Android KeyStore) and Biometric authentication to securely store SSH credentials and private keys. 
 
-## Deep Dive Description
-
-pocketssh is a robust software engineering project carefully architected to provide scalable and efficient functionality. This repository implements a collection of code structures and algorithms designed to solve specific domain problems effectively. The architecture emphasizes modularity and maintainability. 
-
-The core functionality involves processing inputs, managing state or data persistence, and delivering outputs or serving API endpoints as dictated by the specific modular implementations found within the file tree. By breaking down the logic into distinct modules, the system ensures that each component handles a single responsibility, paving the way for easier testing and future feature expansions.
-
-## Project Structure
-
-```text
-pocketssh/
-├── .codex
-├── .gitignore
-├── Mobile_Application_Development_Report.md
-├── README.md
-├── app
-│   ├── build.gradle.kts
-│   ├── proguard-rules.pro
-│   └── src
-│       └── main
-│           ├── AndroidManifest.xml
-│           ├── java
-│           │   └── com
-│           │       └── mad
-│           │           └── mobileassist
-│           │               ├── MainActivity.kt
-│           │               ├── app
-│           │               │   └── PocketSshApp.kt
-│           │               ├── data
-│           │               │   ├── AnsiTerminalProcessor.kt
-│           │               │   ├── BiometricSecretVault.kt
-│           │               │   ├── SecureHostStorage.kt
-│           │               │   └── SshSessionRepository.kt
-│           │               ├── domain
-│           │               │   └── SshModels.kt
-│           │               ├── presentation
-│           │               │   ├── SshViewModel.kt
-│           │               │   ├── components
-│           │               │   │   └── SshComponents.kt
-│           │               │   └── screens
-│           │               │       └── SshWorkbenchScreen.kt
-│           │               └── ui
-│           │                   └── theme
-│           │                       ├── Theme.kt
-│           │                       └── Type.kt
-│           └── res
-│               └── values
-│                   ├── strings.xml
-│                   └── themes.xml
-├── build.gradle.kts
-├── gradle
-│   └── wrapper
-│       ├── gradle-wrapper.jar
-│       └── gradle-wrapper.properties
-├── gradle.properties
-├── gradlew
-├── gradlew.bat
-└── settings.gradle.kts
-
-```
+## Key Features & Domain Model
+- **Secure Host Storage**: Saves remote host profiles (IP, Port, Username, Label).
+- **Biometric Vault (`BiometricSecretVault`)**: Utilizes `AES/GCM/NoPadding` encryption tied to the Android KeyStore. Requires explicit Biometric prompt authentication (fingerprint/face) to decrypt saved passwords or private keys before establishing an SSH connection.
+- **SSH Connectivity Engine**: Powered by JSch, handling both Password and Public Key authentication methods seamlessly.
+- **Modern Jetpack Compose UI**: Features a sleek, responsive interface utilizing Material Design 3, including a scrollable host carousel and a robust command runner interface.
+- **Terminal & TouchBar**: A dedicated terminal panel for reading outputs and a specialized "TouchBar" of quick-access keys/commands optimized for mobile typing.
 
 ## Prerequisites
-
-Before you begin, ensure you have met the following requirements:
-- Appropriate language runtime and build tools for the source files.
-- Git
+- Android Studio (Iguana or newer recommended)
+- Java Development Kit (JDK) 17+
+- Android SDK (Min SDK 24 / Target SDK 34)
+- A physical Android device with Biometric capabilities (for full KeyStore testing, though emulators can simulate biometrics)
 
 ## Installation & Setup
 
-Follow these step-by-step instructions to get a development environment running:
-
-1. **Clone the repository:**
+1. **Clone the repository**:
    ```bash
    git clone git@github.com:Pras2005/pocketssh.git
-   cd pocketssh
    ```
 
-4. **Environment Variables:**
-   If there is a `.env.example` file, copy it to `.env` and configure the necessary keys:
-   ```bash
-   cp .env.example .env
-   ```
+2. **Open the project**:
+   - Open Android Studio.
+   - Select **File > Open** and navigate to the cloned `pocketssh` directory.
+   - Allow Gradle to sync and download necessary dependencies.
 
-## Usage / Running Locally
+3. **Build and Run**:
+   - Select a physical device or emulator from the run configurations.
+   - Click the green **Run** (Play) button or use the Gradle wrapper from the terminal:
+     ```bash
+     ./gradlew assembleDebug
+     ```
 
-Execute the main application binary or index file according to the framework used.
+## Project Structure
+```text
+pocketssh
+├── app/
+│   ├── build.gradle.kts                 # App-level build configurations
+│   └── src/main/
+│       ├── AndroidManifest.xml          # App permissions and declarations
+│       └── java/com/mad/mobileassist/
+│           ├── MainActivity.kt          # Primary Compose activity
+│           ├── PocketSshApp.kt          # Application class
+│           ├── data/
+│           │   ├── BiometricSecretVault.kt  # KeyStore/Biometric encryption wrapper
+│           │   ├── SecureHostStorage.kt     # SharedPrefs based host metadata storage
+│           │   └── SshSessionRepository.kt  # JSch SSH execution engine
+│           ├── domain/
+│           │   └── SshModels.kt         # Data classes (Host, Commands)
+│           ├── presentation/
+│           │   ├── SshViewModel.kt      # MVI/MVVM logic bridge
+│           │   ├── components/          # Reusable Compose UI widgets
+│           │   └── screens/
+│           │       └── SshWorkbenchScreen.kt # Main dashboard UI
+│           └── ui/theme/                # Material 3 typography and colors
+├── build.gradle.kts                     # Project-level build configurations
+└── settings.gradle.kts                  # Gradle modules config
+```
